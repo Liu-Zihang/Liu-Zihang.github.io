@@ -1,0 +1,96 @@
+/* A short rule introduces the honors register at the foot of the CV. */
+.ce-distinction.honors-note {
+  --honors-ink: #28343a;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(145px, .7fr) minmax(0, 2.4fr);
+  align-items: baseline;
+  gap: 12px clamp(20px, 3vw, 44px);
+  width: 100%;
+  max-width: 1100px;
+  margin: clamp(26px, 3vw, 42px) auto 0;
+  padding: 17px 0 0;
+  border: 0;
+  color: var(--honors-ink);
+}
+.ce-distinction.honors-note::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 44px;
+  border-top: 1px solid #d9d6cc;
+}
+.ce-distinction.honors-note > h3 {
+  margin: 0;
+  color: inherit;
+  font: 520 1.125rem/1.38 var(--ce-display, var(--serif, Georgia, serif));
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  scroll-margin-top: 84px;
+}
+.ce-distinction.honors-note > h3 .ui-icon {
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 6px;
+  vertical-align: -.11em;
+  color: #80624f;
+}
+.ce-distinction.honors-note > .honors-ledger {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ce-distinction .honors-ledger > li {
+  display: grid;
+  grid-template-columns: minmax(82px, .42fr) minmax(0, 1.6fr) auto;
+  align-items: baseline;
+  gap: 3px clamp(12px, 2vw, 26px);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  break-inside: avoid;
+}
+.honors-ledger .ce-award-period {
+  color: #62645f;
+  font: 425 .8125rem/1.5 var(--ce-data, var(--mono, monospace));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ce-distinction .honors-ledger h4 {
+  margin: 0;
+  color: var(--honors-ink);
+  font: 500 .9375rem/1.48 var(--ce-display, var(--serif, Georgia, serif));
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.honors-ledger .ce-award-rank {
+  justify-self: end;
+  color: var(--honors-ink);
+  font: 480 .9375rem/1.48 var(--ce-display, var(--serif, Georgia, serif));
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.honors-ledger .ce-award-rank > span {
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: inherit;
+}
+@media (max-width: 760px) {
+  .ce-distinction.honors-note { grid-template-columns: 1fr; gap: 12px; }
+  .ce-distinction.honors-note > h3 { font-size: 1.0625rem; }
+}
+@media (max-width: 530px) {
+  .ce-distinction .honors-ledger > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "period period" "name rank";
+    gap: 1px 12px;
+  }
+  .ce-distinction.honors-note > .honors-ledger { gap: 13px; }
+  .honors-ledger .ce-award-period { grid-area: period; }
+  .honors-ledger h4 { grid-area: name; }
+  .honors-ledger .ce-award-rank { grid-area: rank; }
+}

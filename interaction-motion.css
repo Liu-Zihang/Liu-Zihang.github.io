@@ -1,0 +1,82 @@
+/* The chapter marker denotes location. A tint identifies the navigation link under inspection. */
+#navigation a:focus-visible {
+  color: var(--edition-ink);
+  background-color: #e6ebe5;
+}
+@media (hover: hover) and (pointer: fine) {
+  #navigation a:hover { background-color: #e6ebe5; }
+}
+
+/* Inline references keep their text stationary as the underline changes. */
+:is(.author-prose, .author-affiliation, .ce-post, .ce-archive-list, .bulletin-brief) a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: .24em;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.author-prose, .author-affiliation, .ce-post, .ce-archive-list, .bulletin-brief) a:hover {
+    text-decoration-color: currentColor;
+    text-underline-offset: .24em;
+  }
+}
+
+/* The directional arrow keeps its existing lift; the rule ends before the arrow. */
+.page-end a[href="#top"] {
+  position: relative;
+}
+.page-end a[href="#top"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 1.5rem;
+  bottom: calc(50% - .85em);
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.page-end a[href="#top"]:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .page-end a[href="#top"]:hover::after { transform: scaleX(1); }
+}
+
+/* A summary or figure is interactive across its whole surface. Keep its contents in place. */
+.inline-bibliography .ib-record > summary:focus-visible { background-color: #eef1ea; }
+.evidence-figure > a:focus-visible { border-color: #718d90; }
+.evidence-figure > a:focus-visible .enlarge { color: #193e49; background-color: #e4ece7; }
+@media (hover: hover) and (pointer: fine) {
+  .inline-bibliography .ib-record > summary:hover { background-color: #f0f1eb; }
+  .evidence-figure > a:hover .enlarge { color: #193e49; background-color: #e4ece7; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #navigation a {
+    transition: color .18s ease, background-color .18s var(--ease);
+  }
+  :is(.author-prose, .author-affiliation, .ce-post, .ce-archive-list, .bulletin-brief) a {
+    transition: color .18s ease, text-decoration-color .18s ease, text-underline-offset .18s var(--ease);
+  }
+  .page-end a[href="#top"]::after { transition: transform .22s var(--ease); }
+  .inline-bibliography .ib-record > summary,
+  .evidence-figure .enlarge { transition: color .18s ease, background-color .18s var(--ease); }
+
+  :is(.menu-toggle, .intro-contact button, .od-motion, .od-node, .paper-choices button, .ib-types button, .ib-empty button, dialog [data-close]) {
+    transition: translate .18s var(--ease), color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  :is(.menu-toggle, .intro-contact button, .od-motion, .od-node, .paper-choices button, .ib-types button, .ib-empty button, dialog [data-close]):enabled:active {
+    translate: 0 1px;
+  }
+
+  /* Popover notes are absolutely positioned. Only animate disclosures that participate in document flow. */
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    :is(.bulletin-archive, .ib-record)::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      transition: block-size .24s var(--ease), content-visibility .24s allow-discrete;
+    }
+    :is(.bulletin-archive, .ib-record)[open]::details-content { block-size: auto; }
+    .inline-bibliography .ib-record[open] > .ib-record-body { animation: none; }
+  }
+}

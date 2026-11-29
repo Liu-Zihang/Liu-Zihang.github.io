@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 64" fill="none">
+  <defs>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".88" fill="#a3cfdb"/>
+    </pattern>
+    <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r=".85" fill="#d9ac92"/>
+    </pattern>
+  </defs>
+  <path fill="url(#screen)" d="M0 51c24 0 34 0 48-4 18-5 32-27 54-28 22-1 31 29 52 32 21 2 36-16 57-23 20-8 33-3 48 9 21 16 49 17 93 14v3c-41 4-67 2-93-4-19-5-25 0-43 4-23 6-46 9-66 0-22-10-34-18-50-16-19 3-30 15-51 16-19 2-31 0-49 0Z"/>
+  <path fill="url(#fine)" d="M0 54c40-1 63 4 83 1 25-3 35-22 61-22 27 1 44 20 64 18 28-3 37-39 64-39 24 0 44 35 80 37v7c-23-1-40-7-55-13-25-10-28-13-47 0-21 14-32 18-53 14-23-5-37-13-62-8-15 4-29 10-49 10-30 1-59-4-86-3Z"/>
+</svg>

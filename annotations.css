@@ -1,0 +1,99 @@
+.ui-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -.14em;
+}
+.author-affiliation .ui-icon {
+  margin-inline-end: 5px; width: 15px; height: 15px; color: #42666a; vertical-align: -.19em;
+}
+.direction-tail { white-space: nowrap; }
+.intro-direction .ui-icon {
+  width: 15px; height: 15px; margin-inline-start: 3px;
+  vertical-align: -.12em; stroke-width: 1.6; color: #487c78;
+}
+.track-label { display: inline-flex; align-items: center; gap: 5px; }
+.track-label .track-glyph {
+  width: 15px; height: 13px; fill: none; stroke: currentColor;
+  stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
+}
+.research-index-note, .publication-title {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.research-index-note .mast-label { gap: .38rem; }
+.research-index-note .mast-label .ui-icon { font-size: 15px; }
+.ib-year-select .ui-icon { width: 14px; height: 14px; align-self: center; }
+
+.reading-note {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font: 400 13px/1.55 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.reading-note[open] { z-index: 3; }
+.reading-note summary {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #67726e;
+  list-style: none;
+  cursor: pointer;
+}
+.reading-note summary::-webkit-details-marker { display: none; }
+.reading-note summary .ui-icon { width: 16px; height: 16px; }
+.reading-note summary:is(:hover,:focus-visible), .reading-note[open] summary {
+  color: #284b58;
+  background: #e3e8e1;
+}
+.reading-note p {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: min(28ch, 70vw);
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid #c1c7bd;
+  border-radius: 3px;
+  background: #fbfaf4;
+  box-shadow: 0 4px 14px #283b4020;
+  color: #30464b;
+  text-align: start;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-direction:is(:hover,:focus-visible) .ui-icon path,
+  .od-node:is(:hover,:focus-visible) .track-glyph path,
+  .track-label .track-glyph path {
+    stroke-dasharray: 1;
+    animation: trace-glyph .42s var(--ease) both;
+  }
+  .intro-direction:is(:hover,:focus-visible) .ui-icon path:nth-child(2) { animation-delay: .08s; }
+  @keyframes trace-glyph {
+    from { stroke-dashoffset: .78; opacity: .5; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+  }
+  :is(.figure-dialog,.intro-wechat)[open] { animation: open-figure .2s var(--ease); }
+  :is(.figure-dialog,.intro-wechat)[open]::backdrop { animation: open-backdrop .18s ease-out; }
+  @keyframes open-figure { from { opacity: .72; translate: 0 5px; } to { opacity: 1; translate: 0; } }
+  @keyframes open-backdrop { from { opacity: .45; } to { opacity: 1; } }
+  .reading-note[open] p, .ib-record[open] > .ib-record-body {
+    animation: detail-arrive .25s var(--ease);
+  }
+  .reading-note summary, .intro-contact .profile-icon {
+    transition: background-color .2s ease, color .2s ease, transform .25s var(--ease);
+  }
+  .intro-contact :is(a,button):is(:hover,:focus-visible) .profile-icon { transform: translateY(-1.5px); }
+  @keyframes detail-arrive {
+    from { opacity: .55; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

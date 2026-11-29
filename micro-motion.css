@@ -1,0 +1,703 @@
+/* ==========================================================================
+   SUBTLE EDITORIAL MICRO-MOTIONS
+   Preserves the quiet print-edition architecture while adding tactile fluid
+   indicators, SVG diagram rollouts, optical lens lifts, and living telemetry.
+   ========================================================================== */
+
+/* WeChat Dialog Copy Row */
+.wechat-copy-row {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--profile-rule, #d9d6cc);
+  border-radius: 3px;
+  background: #f3f1e9;
+  color: var(--edition-ink, #152f40);
+  font: 500 .8rem/1.3 var(--sans);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease);
+}
+
+.wechat-copy-row:hover {
+  border-color: #9baaa6;
+  background: #eceae0;
+}
+
+.wechat-id-mono {
+  font: 500 .8rem/1.3 var(--mono);
+  letter-spacing: .02em;
+}
+
+.wechat-copy-state {
+  color: var(--edition-blue, #275c6f);
+  font-size: .74rem;
+  font-weight: 560;
+  transition: color .2s ease;
+}
+
+.wechat-copy-row[data-copied] {
+  border-color: #6d928c;
+  background: #e5eee9;
+}
+
+.wechat-copy-row[data-copied] .wechat-copy-state {
+  color: #1f5c4e;
+}
+
+/* News lead real-image plate (HEARTBEAT Challenge 2027) */
+.bulletin-plate.bulletin-plate-photo {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #07090b;
+  border-color: #2c3a40;
+}
+
+.bulletin-real-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1731 / 909;
+  object-fit: cover;
+  transition: transform .42s var(--ease, ease-out);
+}
+
+.bulletin-plate-photo:is(:hover, :focus-visible) .bulletin-real-img {
+  transform: scale(1.022);
+}
+
+.bulletin-plate-photo .bulletin-figure-open {
+  background: rgb(11 16 20 / .68);
+  color: #e6f2f4;
+  border-radius: 3px;
+  backdrop-filter: blur(4px);
+}
+
+/* --------------------------------------------------------------------------
+   REALTIME OMNI INTERACTION PLATE — STRUCTURAL & EDITORIAL REFINEMENTS
+   -------------------------------------------------------------------------- */
+.od-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.od-live-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9bb5bd;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.od-live-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--od-mint, #a5e2e4);
+  opacity: .85;
+}
+
+.omni-diagram:has(.od-motion[data-playing="false"]) .od-live-dot {
+  background: #7c949c;
+  opacity: .5;
+  animation: none;
+}
+
+.od-node-idx {
+  display: inline-block;
+  margin-right: 5px;
+  color: #8bb0b9;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .04em;
+  vertical-align: .5px;
+  transition: color .22s ease;
+}
+
+.od-node[aria-pressed="true"] .od-node-idx {
+  color: #efb991;
+}
+
+.od-node-row:first-child .od-node[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 rgb(239 177 142 / .65), 0 6px 16px -10px rgb(0 0 0 / .45);
+}
+
+.od-node-row:last-child .od-node[aria-pressed="true"] {
+  box-shadow: inset 0 2px 0 rgb(239 177 142 / .65), 0 6px 16px -10px rgb(0 0 0 / .45);
+}
+
+.od-particle-tail {
+  fill: #f6cfa2;
+  opacity: .46;
+  pointer-events: none;
+}
+
+.od-probe-hint {
+  flex-basis: 100%;
+  justify-content: center;
+  margin-top: 2px;
+  color: #8ca5ad;
+  font-size: 10px;
+  letter-spacing: .015em;
+  opacity: .84;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .omni-diagram[data-canvas-ready] .od-plot {
+    cursor: crosshair;
+  }
+}
+
+@media (hover: none) {
+  .od-probe-hint { display: none; }
+}
+
+@container omni-plate (max-width: 540px) {
+  .od-probe-hint, .od-live-readout { display: none; }
+}
+
+/* Hover-preview highlight on inactive SVG route wires */
+.omni-diagram[data-preview-track="perception"] [data-route="perception"] .od-wire,
+.omni-diagram[data-preview-track="reasoning"] [data-route="reasoning"] .od-wire,
+.omni-diagram[data-preview-track="initiative"] [data-route="initiative"] .od-wire,
+.omni-diagram[data-preview-track="duplex"] [data-route="duplex"] .od-wire {
+  stroke: #b9dbe0;
+  opacity: .88;
+  stroke-width: 1.05;
+}
+
+.omni-diagram[data-preview-track="perception"] [data-route="perception"] .od-terminal,
+.omni-diagram[data-preview-track="reasoning"] [data-route="reasoning"] .od-terminal,
+.omni-diagram[data-preview-track="initiative"] [data-route="initiative"] .od-terminal,
+.omni-diagram[data-preview-track="duplex"] [data-route="duplex"] .od-terminal {
+  stroke: #cbe8ec;
+  fill: #234250;
+}
+
+/* Question card footer stepper & conceptual mechanism pills */
+.question-foot {
+  margin-top: clamp(18px, 2.2vw, 30px);
+  padding-top: 14px;
+  border-top: 1px solid #e4e6de;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.question-card .question-foot .read-figure {
+  margin-top: 0;
+  padding-top: 0;
+  min-height: 30px;
+}
+
+.question-pager {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.question-pager button {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #d1d8d4;
+  border-radius: 3px;
+  background: #f3f2eb;
+  color: #35505b;
+  font: 500 12px/1 var(--sans);
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, translate .16s var(--ease);
+}
+
+.question-pager button:hover {
+  background: #e5ece9;
+  border-color: #9cb2b5;
+  color: var(--edition-ink, #152f40);
+}
+
+.question-pager button:active {
+  translate: 0 1px;
+}
+
+.question-counter {
+  min-width: 38px;
+  text-align: center;
+  color: #64757c;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+
+.track-focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.track-focus-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid #d4dcd8;
+  border-radius: 2px;
+  background: #f2f4ef;
+  color: #314e59;
+  font: 500 11px/1.35 var(--mono);
+  letter-spacing: .01em;
+}
+
+.track-focus-list li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--edition-blue, #275c6f);
+  opacity: .85;
+}
+
+#track-reader:is([data-active-track="initiative"], [data-active-track="duplex"]) .track-focus-list li::before {
+  background: var(--edition-red, #a94732);
+}
+
+/* Unified chromatic cue linking #research track and #evidence plate */
+#track-reader .work-evidence {
+  border-top: 2px solid #cbd7d5;
+  transition: border-color .34s var(--ease);
+}
+
+#track-reader:is([data-active-track="perception"], [data-active-track="reasoning"]) .work-evidence {
+  border-top-color: #82a7b0;
+}
+
+#track-reader:is([data-active-track="initiative"], [data-active-track="duplex"]) .work-evidence {
+  border-top-color: #c28067;
+}
+
+@media (max-width: 550px) {
+  .question-pager {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ------------------------------------------------------------------------
+     1. HEADER: GLIDING SHARED HOVER PILL & WORDMARK BREATHING
+     ------------------------------------------------------------------------ */
+  .wordmark .logotype {
+    display: inline-block;
+    transition: letter-spacing .28s var(--ease), color .22s ease;
+  }
+
+  .wordmark:is(:hover, :focus-visible) .logotype {
+    letter-spacing: -.038em;
+    color: var(--edition-blue);
+  }
+
+  @media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+    #navigation {
+      --nav-hover-o: 0;
+    }
+    #navigation::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: calc(50% - 17px);
+      width: var(--nav-hover-w, 64px);
+      height: 34px;
+      border-radius: 5px;
+      background-color: #e6ebe5;
+      opacity: var(--nav-hover-o, 0);
+      transform: translateX(var(--nav-hover-x, 0px));
+      pointer-events: none;
+      transition:
+        transform .26s var(--ease),
+        width .24s var(--ease),
+        opacity .18s ease;
+    }
+    /* Let the shared pill carry the hover tint instead of blinking per link */
+    #navigation[data-hover-ready] a:hover {
+      background-color: transparent;
+    }
+  }
+
+  .nav-bookmark::after {
+    transition: transform .22s ease-out;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. AUTHOR SPREAD: PORTRAIT TACTILE TILT & CONTACT ICON GESTURES
+     ------------------------------------------------------------------------ */
+  .inline-portrait {
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgb(21 47 64 / .06), 0 10px 26px -18px rgb(21 47 64 / .32);
+    transform-origin: center center;
+    will-change: transform;
+    transition:
+      transform .36s var(--ease),
+      box-shadow .36s var(--ease),
+      filter .36s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .inline-portrait:hover {
+      box-shadow: 0 2px 5px rgb(21 47 64 / .08), 0 18px 34px -18px rgb(21 47 64 / .42);
+    }
+  }
+
+  /* Subtle semantic micro-gestures on contact icons */
+  .intro-contact a[href^="mailto:"]:is(:hover, :focus-visible) .profile-icon path {
+    transform-origin: center 6px;
+    animation: envelope-nod .42s var(--ease);
+  }
+
+  .intro-contact button[data-dialog]:is(:hover, :focus-visible) .profile-icon path:first-child {
+    transform-origin: 16px 15px;
+    animation: bubble-pop .38s var(--ease);
+  }
+
+  @keyframes envelope-nod {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(1.2px); }
+  }
+
+  @keyframes bubble-pop {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(1.09); }
+  }
+
+  /* Smooth inline link underline thickness & offset glide */
+  .author-prose .intro-direction .ui-icon {
+    transition: transform .28s var(--ease), color .22s ease;
+  }
+  .author-prose .intro-direction:is(:hover, :focus-visible) .ui-icon {
+    transform: translateX(2px);
+    color: var(--edition-red);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. NEWS LEAD DIAGRAM (AURAL): SEQUENTIAL ROLLOUT CHOREOGRAPHY
+     ------------------------------------------------------------------------ */
+  .bulletin-lead.is-entered .bulletin-speech {
+    transform-origin: 8px 57px;
+    animation: speech-pulse .75s var(--ease) .08s both;
+  }
+
+  .bulletin-lead.is-entered .bulletin-trial circle,
+  .bulletin-lead.is-entered .bulletin-trial rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: token-pop .44s var(--ease) both;
+  }
+
+  .bulletin-lead.is-entered .bulletin-connector {
+    stroke-dasharray: 1;
+    animation: connector-draw .42s var(--ease) both;
+  }
+
+  .bulletin-lead.is-entered .bulletin-arrowhead {
+    animation: token-fade .32s var(--ease) both;
+  }
+
+  /* Stagger across the 3 spoken rollouts */
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(1) circle { animation-delay: .16s; }
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(1) .bulletin-connector,
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(1) .bulletin-arrowhead { animation-delay: .30s; }
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(1) rect { animation-delay: .38s; }
+
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(2) circle { animation-delay: .26s; }
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(2) .bulletin-connector,
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(2) .bulletin-arrowhead { animation-delay: .38s; }
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(2) rect { animation-delay: .46s; }
+
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(3) circle { animation-delay: .36s; }
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(3) .bulletin-connector,
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(3) .bulletin-arrowhead { animation-delay: .46s; }
+  .bulletin-lead.is-entered .bulletin-trial:nth-of-type(3) rect { animation-delay: .54s; }
+
+  @keyframes speech-pulse {
+    0% { opacity: .25; transform: scaleY(.55); }
+    60% { opacity: 1; transform: scaleY(1.08); }
+    100% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes token-pop {
+    from { opacity: 0; transform: scale(.45); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes connector-draw {
+    from { stroke-dashoffset: 1; opacity: .2; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+  }
+
+  @keyframes token-fade {
+    from { opacity: 0; transform: translateX(-3px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Hovering the AURAL plate gently highlights the compact shortest-correct rollout */
+  @media (hover: hover) and (pointer: fine) {
+    .bulletin-plate .bulletin-trial {
+      transition: opacity .26s var(--ease), transform .26s var(--ease);
+    }
+    .bulletin-plate:hover .bulletin-trial {
+      transform: translateX(2px);
+    }
+    .bulletin-brief {
+      transition: transform .24s var(--ease);
+    }
+    .bulletin-brief:hover {
+      transform: translateX(2px);
+    }
+    #news .ce-archive-list li {
+      transition: background-color .2s ease, padding-left .22s var(--ease);
+    }
+    #news .ce-archive-list li:hover {
+      background-color: #f2f1ea;
+      padding-left: 5px;
+    }
+    #news .ce-archive-list li:hover .ui-icon {
+      color: var(--bulletin-accent);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     4. RESEARCH DIAGRAM & EVIDENCE PLATE: WIRE REVEAL & LENS LIFT
+     ------------------------------------------------------------------------ */
+  .od-node {
+    transition:
+      background-color .24s var(--ease),
+      border-color .24s var(--ease),
+      color .24s ease,
+      transform .22s var(--ease),
+      box-shadow .24s var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .od-node:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px -8px rgb(0 0 0 / .45);
+    }
+  }
+
+  .od-routes .od-wire {
+    transition: stroke .28s ease, opacity .28s ease, stroke-width .28s ease;
+  }
+
+  .od-routes .is-current .od-terminal {
+    animation: terminal-breathe 2.6s ease-in-out infinite;
+  }
+
+  .od-live-dot {
+    animation: live-dot-breathe 2.4s ease-in-out infinite;
+  }
+
+  @keyframes live-dot-breathe {
+    0%, 100% { opacity: .95; box-shadow: 0 0 0 0 rgb(165 226 228 / .45); }
+    55% { opacity: .55; box-shadow: 0 0 0 4px rgb(165 226 228 / 0); }
+  }
+
+  @keyframes terminal-breathe {
+    0%, 100% { stroke-width: 1; }
+    50% { stroke-width: 2.1; }
+  }
+
+  .od-particle-halo {
+    fill: #ffe4bc;
+    opacity: .24;
+    pointer-events: none;
+  }
+
+  /* Evidence figure optical lift */
+  .evidence-figure img {
+    transition: transform .38s var(--ease), opacity .24s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .evidence-figure > a:hover img {
+      transform: scale(1.012);
+    }
+    .evidence-figure > a:hover .enlarge {
+      transform: scale(1.07);
+    }
+  }
+
+  .evidence-figure .enlarge {
+    transition: transform .24s var(--ease), color .18s ease, background-color .18s var(--ease);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. INLINE BIBLIOGRAPHY: SLIDING INK FILTER BAR, BOOKMARK TICK & GLOW
+     ------------------------------------------------------------------------ */
+  .ib-types {
+    position: relative;
+  }
+
+  .ib-types[data-bar-ready] button[aria-pressed="true"]::after {
+    display: none;
+  }
+
+  .ib-types-ink {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 1.5px;
+    width: var(--filter-w, 32px);
+    background: var(--bib-ink);
+    transform: translateX(var(--filter-x, 0px));
+    pointer-events: none;
+    transition: transform .28s var(--ease), width .26s var(--ease);
+  }
+
+  /* Subtle terracotta margin bookmark tick on record hover / open */
+  .inline-bibliography .ib-record > summary {
+    position: relative;
+    padding-inline: 8px;
+    margin-inline: -8px;
+    border-radius: 4px;
+    transition: background-color .22s var(--ease);
+  }
+
+  .inline-bibliography .ib-record > summary::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15px;
+    bottom: 15px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--bib-accent);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform .24s var(--ease);
+  }
+
+  .inline-bibliography .ib-record[open] > summary::before,
+  .inline-bibliography .ib-record > summary:is(:hover, :focus-visible)::before {
+    transform: scaleY(1);
+  }
+
+  .ib-figure {
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(21 47 64 / .07);
+    transition: box-shadow .24s var(--ease), transform .24s var(--ease);
+  }
+
+  .inline-bibliography .ib-figure img {
+    transition: transform .36s var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ib-record > summary:hover .ib-figure {
+      box-shadow: 0 0 0 1px rgb(39 92 111 / .28), 0 4px 12px -6px rgb(21 47 64 / .18);
+    }
+    .ib-record > summary:hover .ib-figure img {
+      transform: scale(1.035);
+    }
+  }
+
+  /* Gentle arrival glow when navigated via #paper-xxx link */
+  .ib-record.is-spotlighted > summary {
+    animation: record-highlight 1.6s var(--ease);
+  }
+
+  @keyframes record-highlight {
+    0% { background-color: #e5ece8; }
+    35% { background-color: #e5ece8; }
+    100% { background-color: transparent; }
+  }
+
+  /* ------------------------------------------------------------------------
+     6. EXPERIENCE GANTT & HONORS: LIVE RULER SPAN, BREATHING ONGOING DOT
+     ------------------------------------------------------------------------ */
+  .ce-ongoing::after {
+    animation: ongoing-pulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes ongoing-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(133 77 56 / .32); }
+    55% { box-shadow: 0 0 0 4px rgb(133 77 56 / 0); }
+  }
+
+  .ce-tenure.is-entered .ce-projection {
+    transform-origin: left center;
+    animation: ce-draw .48s var(--ease) .32s backwards;
+  }
+
+  /* Synchronized highlight bar on the top 2023–2027 ruler when hovering a tenure */
+  .ce-ruler-focus {
+    position: absolute;
+    bottom: -1px;
+    left: var(--ruler-from, 0%);
+    width: var(--ruler-span, 0%);
+    height: 2px;
+    background: var(--endpoint, #854d38);
+    opacity: 0;
+    pointer-events: none;
+    transition: left .26s var(--ease), width .26s var(--ease), opacity .18s ease;
+  }
+
+  .ce-cv[data-hover-span] .ce-ruler-focus {
+    opacity: .92;
+  }
+
+  .ce-emblem {
+    transition: transform .26s var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ce-tenure:hover .ce-emblem {
+      transform: translateY(-1.5px);
+    }
+    .ce-distinction .honors-ledger > li {
+      padding-block: 3px;
+      padding-inline: 6px;
+      margin-inline: -6px;
+      border-radius: 3px;
+      transition: background-color .2s ease;
+    }
+    .ce-distinction .honors-ledger > li:hover {
+      background-color: #f0eee6;
+    }
+  }
+
+  .ce-distinction.honors-note.is-entered::before {
+    transform-origin: left;
+    animation: honors-rule-draw .55s var(--ease) .1s both;
+  }
+
+  @keyframes honors-rule-draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Smooth dialog closing state */
+  dialog[data-closing] {
+    opacity: 0;
+    translate: 0 4px;
+    transition: opacity .15s ease, translate .15s ease;
+  }
+  dialog[data-closing]::backdrop {
+    opacity: 0;
+    transition: opacity .15s ease;
+  }
+}

@@ -1,0 +1,39 @@
+/* The header rail measures the whole document. The tab marker measures the active section. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .site-header {
+    transition: background-color .24s ease, box-shadow .24s ease;
+  }
+  .site-header[data-scrolled] {
+    box-shadow: 0 1px 0 #29454d1f, 0 3px 12px -8px #29454d57;
+  }
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: #64817c;
+    pointer-events: none;
+    transform: scaleX(var(--page-progress, 0));
+    transform-origin: left;
+  }
+  /* Uncover the existing rules without moving the text or adding another divider. */
+  [data-rule].is-entered {
+    position: relative;
+  }
+  [data-rule].is-entered::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--paper);
+    pointer-events: none;
+    transform-origin: right;
+    animation: uncover-rule .65s cubic-bezier(.24,.65,.25,1) both;
+  }
+  .work-evidence-head[data-rule]::after { background: #f8f7f2; }
+  @keyframes uncover-rule {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+}
