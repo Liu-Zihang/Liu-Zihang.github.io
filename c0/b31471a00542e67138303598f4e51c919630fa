@@ -1,0 +1,19 @@
+index.html
+  s_9bf3314a61babe::t_6532c814cb7f3f 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c0b31471a00542e67138303598f4e51c919630fa",
+  "prompts": {},
+  "sessions": {
+    "s_9bf3314a61babe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28e5c-be15-71c0-82a9-e78579018e13",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "liu <liu@U-PWJ3F2GD-0145.local>"
+    }
+  }
+}
