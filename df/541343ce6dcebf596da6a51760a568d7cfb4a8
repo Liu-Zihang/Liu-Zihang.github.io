@@ -1,0 +1,19 @@
+index.html
+  s_9bf3314a61babe::t_60ca94e8f3703f 46-49,54-56,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "df541343ce6dcebf596da6a51760a568d7cfb4a8",
+  "prompts": {},
+  "sessions": {
+    "s_9bf3314a61babe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28e5c-be15-71c0-82a9-e78579018e13",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "liu <liu@U-PWJ3F2GD-0145.local>"
+    }
+  }
+}
